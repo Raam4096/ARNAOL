@@ -24,9 +24,13 @@ export function generateStaticParams() {
   }));
 }
 
+interface CaseStudyPageProps {
+  params: Promise<{ slug: string }>;
+}
+
 export async function generateMetadata({
   params,
-}: PageProps<"/projects/[slug]">): Promise<Metadata> {
+}: CaseStudyPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = projectsData.find((p) => p.slug === slug);
   if (!project) {
@@ -40,7 +44,7 @@ export async function generateMetadata({
 
 export default async function ProjectCaseStudyPage({
   params,
-}: PageProps<"/projects/[slug]">) {
+}: CaseStudyPageProps) {
   const { slug } = await params;
   const currentIndex = projectsData.findIndex((p) => p.slug === slug);
   const project = projectsData[currentIndex];
