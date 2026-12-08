@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="arnaol-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#070B16" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#arnaol-grad)" stroke-opacity="0.35" stroke-width="1.5" />
+  <path d="M32 12L50 22.4V41.6L32 52L14 41.6V22.4L32 12Z" stroke="url(#arnaol-grad)" stroke-width="2.6" stroke-linejoin="round" />
+  <path d="M22.5 41L32 21L41.5 41" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M26 35H38" stroke="url(#arnaol-grad)" stroke-width="2.6" stroke-linecap="round" />
+  <circle cx="32" cy="12" r="3" fill="#3B82F6" />
+  <circle cx="50" cy="41.6" r="3" fill="#06B6D4" />
+  <circle cx="14" cy="41.6" r="3" fill="#8B5CF6" />
+</svg>
