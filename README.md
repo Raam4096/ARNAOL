@@ -79,10 +79,21 @@ npm start
 
 ---
 
-## Deploying to Vercel
+## Deploying to Vercel (Full-Stack with `/api/contact`)
 
 1. Push this repository to GitHub.
-2. Import the project in [Vercel](https://vercel.com/new).
+2. Import the project in [Vercel](https://vercel.com/new) (or Netlify / Render / Railway / Cloudflare).
 3. Leave the default **Next.js** build command (`npm run build`) and output settings.
-4. Add your desired environment variables (`NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, and optionally `RESEND_API_KEY` / `CONTACT_WEBHOOK_URL`) in **Project Settings -> Environment Variables**.
+4. Add your desired environment variables (`CALLMEBOT_APIKEY`, `RESEND_API_KEY`, or `CONTACT_WEBHOOK_URL`) in **Project Settings -> Environment Variables**.
 5. Click **Deploy**.
+
+---
+
+## Deploying to GitHub Pages via GitHub Actions
+
+This repository includes [`.github/workflows/nextjs.yml`](.github/workflows/nextjs.yml) which runs ESLint, TypeScript typechecking, Vitest unit tests, builds a static Next.js export (`output: "export"`), and deploys `./out` to GitHub Pages.
+
+1. In your GitHub repository, open **Settings -> Pages**.
+2. Under **Build and deployment -> Source**, select **GitHub Actions**.
+3. Push to `main` (or run **Actions -> Deploy Next.js site to Pages -> Run workflow**).
+4. Optional: To enable background form submissions on GitHub Pages (which has no Node.js server), add a repository variable `NEXT_PUBLIC_CONTACT_ENDPOINT` under **Settings -> Secrets and variables -> Actions -> Variables** pointing to an external webhook/serverless endpoint (e.g., an n8n webhook, Azure Function, or Cloudflare Worker). Otherwise, visitors can submit via the one-click **WhatsApp (Prefilled)**, **Open Email Draft**, and **Call Now** actions.

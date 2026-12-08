@@ -151,10 +151,23 @@ export function ContactSection({
       return;
     }
 
+    const externalEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+    const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
+    if (isStaticExport && !externalEndpoint) {
+      setFeedback({
+        status: "unconfigured",
+        message:
+          "This static GitHub Pages deployment has no external webhook endpoint configured yet (set NEXT_PUBLIC_CONTACT_ENDPOINT in GitHub Actions variables for background delivery). Use WhatsApp (Prefilled) or Open Email Draft below—your entered details are ready.",
+      });
+      return;
+    }
+
     setFeedback({ status: "submitting", message: "Submitting inquiry..." });
 
     try {
-      const res = await fetch("/api/contact", {
+      const targetUrl = externalEndpoint || "/api/contact";
+      const res = await fetch(targetUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(currentDraft),

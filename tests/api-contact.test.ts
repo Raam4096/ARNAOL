@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { POST } from "@/app/api/contact/route";
+import { handleContactPost as POST } from "@/lib/contactHandler";
 
 const ENV_KEYS = [
   "CALLMEBOT_APIKEY",
